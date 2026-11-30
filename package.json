@@ -23,7 +23,7 @@
     "prepublishOnly": "pnpm check"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26.13.1"
   },
   "keywords": [
     "nasa",
