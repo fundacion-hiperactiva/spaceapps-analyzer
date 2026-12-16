@@ -158,8 +158,7 @@ lint:
   before_script:
     - *pnpm_setup_script
   script:
-    - pnpm run lint
-    - pnpm exec tsc --noEmit
+    - pnpm run typecheck
   cache:
     key: ${CI_PROJECT_ID}-deps
     policy: pull # Use the cache from the previous job
