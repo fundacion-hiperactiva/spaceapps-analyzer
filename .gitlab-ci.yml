@@ -48,6 +48,8 @@ variables:
   DOCKER_BUILDKIT: 1
   # Set to 1 only for intentional builds using E1_VERSION/E2_VERSION/E3_VERSION.
   VERSION_OVERRIDE: "0"
+  # Production promotion targets main regardless of the GitLab default branch.
+  HVER_PRODUCTION_BRANCH: "main"
   # Shared organization time zone used for HVer allocations.
   VERSION_TIMEZONE: "America/Argentina/Cordoba"
   TZ: "UTC+3"
@@ -122,7 +124,7 @@ hver-version:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
-    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "testing" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "testing" || $CI_COMMIT_BRANCH == $HVER_PRODUCTION_BRANCH'
 
 # --- STAGE: testing ---
 
@@ -379,7 +381,7 @@ docker-image-e3:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
-    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+    - if: "$CI_COMMIT_BRANCH == $HVER_PRODUCTION_BRANCH"
       exists:
         - Dockerfile
       when: on_success
@@ -407,7 +409,7 @@ create_production_release:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
-    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+    - if: "$CI_COMMIT_BRANCH == $HVER_PRODUCTION_BRANCH"
       exists:
         - Dockerfile
 
@@ -430,7 +432,7 @@ update_production_environment:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
-    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+    - if: "$CI_COMMIT_BRANCH == $HVER_PRODUCTION_BRANCH"
       exists:
         - Dockerfile
 

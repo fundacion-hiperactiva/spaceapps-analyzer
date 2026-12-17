@@ -17,3 +17,7 @@ Run the local tests with `node --test .gitlab-ci/tests/hver.test.mjs`. Test agai
 ## Scope and direct releases
 
 Reservations are per GitLab project. Related repositories requiring a shared HVer sequence need a coordinated cross-project allocator; this pipeline does not provide one.
+
+## Production branch
+
+Production promotion targets `HVER_PRODUCTION_BRANCH` (default `main`), independently of GitLab's default branch. Keep it aligned with the testing-to-production merge request target.

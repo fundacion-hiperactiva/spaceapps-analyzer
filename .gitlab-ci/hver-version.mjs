@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const token = process.env.GITLAB_PERSONAL_ACCESS_TOKEN || process.env.GITLAB_TOKEN || process.env.GITLAB_ACCESS_TOKEN;
-const { CI_API_V4_URL: api, CI_PROJECT_ID: project, CI_PIPELINE_ID: pipeline, CI_COMMIT_SHA: commit, CI_COMMIT_BRANCH: branch, CI_DEFAULT_BRANCH: main = 'main' } = process.env;
+const { CI_API_V4_URL: api, CI_PROJECT_ID: project, CI_PIPELINE_ID: pipeline, CI_COMMIT_SHA: commit, CI_COMMIT_BRANCH: branch } = process.env;
+const main = process.env.HVER_PRODUCTION_BRANCH || 'main';
 const kind = process.argv[2] || 'resolve';
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const pattern = /^hver\/(attempt|qa)\/(\d+)\/(\d{4}\.[1-9]\d*\.(?:0|[1-9]\d*))$/;

@@ -35,7 +35,7 @@ test('allocation, retry and promotion preserve the core across days and gates', 
         return { ok: true, status: 201, text: async () => '' };
       } catch (error) { return { ok: false, status: 500, text: async () => error.message }; }
     };`);
-  const common = { NODE_OPTIONS: `--import=${mock}`, CI_API_V4_URL: 'https://example.invalid/api/v4', CI_PROJECT_ID: '1', CI_COMMIT_SHA: sha, CI_DEFAULT_BRANCH: 'main', GITLAB_PERSONAL_ACCESS_TOKEN: 'fake', VERSION_TIMEZONE: 'UTC', VERSION_OVERRIDE: '0' };
+  const common = { NODE_OPTIONS: `--import=${mock}`, CI_API_V4_URL: 'https://example.invalid/api/v4', CI_PROJECT_ID: '1', CI_COMMIT_SHA: sha, CI_DEFAULT_BRANCH: 'develop', HVER_PRODUCTION_BRANCH: 'main', GITLAB_PERSONAL_ACCESS_TOKEN: 'fake', VERSION_TIMEZONE: 'UTC', VERSION_OVERRIDE: '0' };
   try {
     let result = await run(repo, { ...common, CI_PIPELINE_ID: '1', CI_COMMIT_BRANCH: 'develop' }); assert.equal(result.code, 0, result.output);
     const core = readFileSync(path.join(repo, 'hver.env'), 'utf8').trim().split('=')[1];

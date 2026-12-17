@@ -2,7 +2,7 @@
 set -eu
 
 branch="${CI_COMMIT_BRANCH:-}"
-default_branch="${CI_DEFAULT_BRANCH:-}"
+default_branch="${HVER_PRODUCTION_BRANCH:-main}"
 commit_sha="${CI_COMMIT_SHORT_SHA:-}"
 registry_image="${CI_REGISTRY_IMAGE:-}"
 
