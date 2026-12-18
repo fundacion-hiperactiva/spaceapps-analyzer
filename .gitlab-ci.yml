@@ -367,6 +367,32 @@ update-e1-infra-repo:
       exists:
         - Dockerfile
 
+# Promote projects without a container build through the same testing gate.
+create-testing-branch-no-docker:
+  image: alpine:3
+  stage: image-pull-dev
+  tags:
+    - e1-ar-hw
+  variables:
+    GIT_DEPTH: "0"
+  needs:
+    - job: hver-version
+      artifacts: false
+  before_script:
+    - bash .gitlab-ci/install-ci-tools.sh
+    - eval "$(ssh-agent -s)"
+    - ssh-add "$SSH_PRIVATE_KEY"
+    - export GIT_SSH_COMMAND='ssh -o StrictHostKeyChecking=no'
+  script:
+    - bash .gitlab-ci/create-testing-branch.sh
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - exists:
+        - Dockerfile
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
 docker-image-e3:
   stage: image-pull-prod
   tags:
