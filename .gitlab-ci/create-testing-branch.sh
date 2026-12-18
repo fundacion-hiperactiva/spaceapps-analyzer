@@ -46,10 +46,16 @@ case "${status}" in
         --data remove_source_branch=false "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/merge_requests" >/dev/null
       exit 0
     fi
-    if [[ -n "${CI_PROJECT_SSH_URL:-}" ]]; then
-      git remote set-url origin "${CI_PROJECT_SSH_URL}"
+    ssh_url="${CI_PROJECT_SSH_URL:-}"
+    if [[ -z "${ssh_url}" && "${CI_SERVER_HOST:-}" == "git.opdo.group" ]]; then
+      : "${CI_PROJECT_PATH:?CI_PROJECT_PATH is required for SSH promotion}"
+      ssh_url="git@gitlab.opdo.group:${CI_PROJECT_PATH}.git"
     fi
-    git push origin "${CI_COMMIT_SHA}:refs/heads/testing"
+    if [[ -z "${ssh_url}" ]]; then
+      echo "ERROR: CI_PROJECT_SSH_URL is required to push testing." >&2
+      exit 1
+    fi
+    git push "${ssh_url}" "${CI_COMMIT_SHA}:refs/heads/testing"
     ;;
   *)
     echo "ERROR: cannot inspect testing branch (HTTP ${status})." >&2
