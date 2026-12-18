@@ -55,13 +55,13 @@ variables:
   TZ: "UTC+3"
   NPM_CONFIG_REGISTRY: "https://registry.npmjs.org/"
   # Host allowed to run pipelines (defaults to git.opdo.group).
-  # To switch, change this to 'gitlab.com' or 'all'.
-  # This can also be overridden in GitLab under Settings > CI/CD > Variables.
   CI_ENABLED_INSTANCE: "git.opdo.group"
 
 # Control global de ejecución de pipelines
 workflow:
   rules:
+    - if: '$CI_SERVER_HOST != "git.opdo.group"'
+      when: never
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
     # 1. Si CI_DISABLED está en 'true', nunca ejecuta
