@@ -472,12 +472,6 @@ create-testing-merge-request:
       optional: true
   before_script:
     - bash .gitlab-ci/install-ci-tools.sh
-    - whoami
-    - eval "$(ssh-agent -s)"
-    - ssh-add "$SSH_PRIVATE_KEY"
-    - export GIT_SSH_COMMAND='ssh -o StrictHostKeyChecking=no'
-    - git config --global user.email "bb-8@hks.ar"
-    - git config --global user.name "bb-8"
   script:
     - chmod +x .gitlab-ci/create-testing-merge-request.sh
     - ./.gitlab-ci/create-testing-merge-request.sh
